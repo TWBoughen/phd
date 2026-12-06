@@ -1,11 +1,16 @@
 ---
 title: "Model Comparison"
 author: "Thomas Boughen"
-format: html
+format: revealjs
 server: shiny
 ---
 
 
+## Slide 
+
+
+:::{.columns}
+::::{.column width="50%"}
 
 ```{r}
 sliderInput("v", "Threshold", 
@@ -18,8 +23,19 @@ sliderInput("sig", "Scale",
             min = 1, max = 200, value = 1, step=0.01)
 sliderInput("phi", "Exceedance Prob", 
             min = 0.01, max = 0.99, value = 0.05, step=0.01)
+
+```
+::::
+
+::::{.column width="50%"}
+```{r}
 plotOutput("distPlot")
 ```
+
+::::
+
+
+:::
 
 ```{r}
 #| context: server

@@ -44,7 +44,7 @@ nocite: |
 
 ```
 
-::: columns
+::::: columns
 ::: {.column width="25%"}
 ```{r}
 library(igraph)
@@ -71,7 +71,7 @@ Starting with graph of $m_0>m$ vertices.
 -   Generates a power law degree distribution.
 -   Implements a "rich get richer" scheme.
 :::
-:::
+:::::
 
 ## In Reality
 
@@ -153,7 +153,7 @@ $$ where $\phi \in (0,1)$ and $\alpha\in\mathbb R^+$ @Rohrbeck_2018.
 
 Uses a truncated power law for bulk of the data and the IGP for the right tail above a threshold $v$.
 
-::: columns
+::::: columns
 ::: {.column width="25%"}
 ```{r}
 sliderInput("xi", '\\( \\xi \\)', 
@@ -174,12 +174,12 @@ sliderInput("phi", '\\( \\phi \\)',
 plotOutput("mixplot", height = '500px', width='1200px')
 ```
 :::
-:::
+:::::
 
 ## Model Fit
 
-::: r-stack
-::: {.columns .fragment .fade-left .fade-out fragment-index="1"}
+:::::::::: r-stack
+::::: {.columns .fragment .fade-left .fade-out fragment-index="1"}
 ::: {.column width="50%"}
 -   Model fits well for real and simulated data.
 -   Some evidence for a third component.
@@ -235,9 +235,9 @@ for(i in 1:n){
 }
 ```
 :::
-:::
+:::::
 
-::: {.columns .fragment .fade-left fragment-index="1"}
+:::::: {.columns .fragment .fade-left fragment-index="1"}
 ::: {.column width="50%"}
 -   Large range of values of $\xi$ and $\alpha$
 -   Nothing really matches uniform attachment or BA
@@ -246,7 +246,7 @@ for(i in 1:n){
 Not enough flexibility from BA and UA models, so look to the more general case.
 :::
 
-::: {.column width="50%"}
+:::: {.column width="50%"}
 ::: {layout="[[33,33],[33,33]]"}
 ```{r, warning=FALSE, message=FALSE, echo=FALSE,cache=FALSE}
 #| fig-width: 4
@@ -318,9 +318,9 @@ p+facet_grid(rows=vars(from),scales="free", switch = 'y') + theme(strip.text.y.l
 
 ```
 :::
-:::
-:::
-:::
+::::
+::::::
+::::::::::
 
 ## General Preferential Attachment
 
@@ -343,7 +343,7 @@ $$
 
 ## Special Cases
 
-::: columns
+:::::: columns
 ::: {.column width="50%"}
 ### Barabási-Albert
 
@@ -385,7 +385,7 @@ Light tailed
 ::: {.fragment color="red"}
 What if $g(k)=k^\gamma$ ?
 :::
-:::
+::::::
 
 ## Studying the GPA model
 

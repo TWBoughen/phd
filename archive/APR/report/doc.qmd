@@ -417,13 +417,11 @@ $$
 
 Directed graphs have something analogous, called the in-degree $d_{in}$, out-degree $d_{out}$ and total degree $d_{tot}$. The in-degree of a vertex $v$ is the number edges with endpoint at $v$, whereas the out-degree is the number of edges with start point at $v$ and the total degree is the sum of these i.e.:
 
-```{=tex}
 \begin{align*}
 d_{in}(v)&= |\{(w_1,w_2)\in E: w_2=v \}|\\
 d_{out}(v) &= |\{(w_1,w_2)\in E: w_1=v \}|\\
 d_{tot}(v) &= d_{in}(v) + d_{out}(v)
 \end{align*}
-```
 :::
 
 There are many reasons to analyse network like data, one of which is to gain an insight into the mechanics that governed the growth of the network. The next sub-section is focused on presenting several network generative models, that may be able to describe how real networks grow. For now, the focus will be on the degree distributions of these network generative models.
