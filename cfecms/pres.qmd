@@ -159,7 +159,7 @@ knitr::kable(df1)
 :::{.notes}
 
 - Rarely have full temporal data, usually only a snapshot
-- Full evolution is too constly or impossible to observe
+- Full evolution is too costly or impossible to observe
 - We often instead choose to study properties of these snapshots
 - e.g. the degrees
 
@@ -260,7 +260,7 @@ ggraph(g_igraph, layout='stress') + geom_edge_link2(color='#efd6ac') + geom_edge
 ::::{.columns}
 
 ::: {.column width="45%"}
-:::{.callout-tip title="Scale-free Degree Distribution --- Orginal scale"}
+:::{.callout-tip title="Scale-free Degree Distribution --- Original scale"}
 ```{r, style="margin-left:auto; margin-right:auto; display:block;", cache=TRUE}
 knitr::opts_chunk$set(dev.args = list(bg = "transparent"))
 library(igraph)
@@ -303,6 +303,7 @@ $$
 $$
 
 ::::
+
 ::::{.column width="34%"}
 [**Power-law**]{.r-stack}
 $$
@@ -310,8 +311,10 @@ $$
 $$
 
 ::::
+
 ::::{.column width="33%"}
 [**Regularly varying tail**]{.r-stack}
+
 $$
  \bar F(k) = k^{-\gamma}\mathcal L (k)
 $$
@@ -497,16 +500,16 @@ Using this model @Lee24 found that networks often have a heavy tail but not quit
 
 :::
 
-**Many use *scale-freeness* of a network to justify the mechanics behind the network's growth.**
+**Scale-freeness is often taken as evidence for preferential attachment**
 
->Preferential Attachment (rich-get-richer) $\Rightarrow$ Power-law degree distribution
+>Preferential Attachment (rich-get-richer) $\Rightarrow$ Power law degree distribution
 
 ::::{.fragment}
 but
 
->Power-law degree distribution $\nRightarrow$ Preferential Attachment (rich-get-richer)
+>Real networks don't appear to be pure power law
 
-**This is fairly common as modelling the degrees does not generally inform the network growth.**
+We need something more *general*
 
 ::::
 
@@ -897,7 +900,7 @@ $$
 
 :::{.columns}
 ::::{.column width="33%"}
- [**Fréchet**]{.r-stack}
+ [**Fréchet (heavy tailed)**]{.r-stack}
 
 >$$
 \lim_{k\rightarrow\infty} \Omega(F,k) = 1/\alpha
@@ -909,7 +912,7 @@ $$
 
 ::::
 ::::{.column width="33%"}
-[**Gumbel**]{.r-stack}
+[**Gumbel(light tailed)**]{.r-stack}
 
 >$$
 \lim_{k\rightarrow\infty} \Omega(F,k) = 0
@@ -939,7 +942,7 @@ $$
 ## Analysing GPA degrees
 
 :::{.notes}
-Plugging in the limitng survival from earlier can an show that:
+Plugging in the limiting survival from earlier can an show that:
 
 - Provided the preference is unbounded
   - falls in the  Fréchet if and only if "eventually linear"
@@ -1177,11 +1180,13 @@ $$
 :::{.notes}
 Shown here are some examples of the shape of distributions from the model with various parameter choices
 
-All guaranteed to be in the  Fréchet, aligning with resultsf from @Lee24
+All guaranteed to be in the  Fréchet, aligning with results from @Lee24
 :::
 
 ![](images/survplot.webp){fig-align="center"}
 
+
+**Fréchet with index** $\lambda^*/\beta$
 
 ```{r, cache=TRUE, eval=FALSE}
 
@@ -1284,7 +1289,7 @@ Consists of 100 networks for each combination of the following:
 - 36 parameter combinations
   - $\alpha$ (Power) $\in\left\{0.5, 1,1.5\right\}$
   - $\varepsilon$ (Zero appeal) $\in\left\{0.1,0.5,1\right\}$
-  - $\beta$ (Slope) $\in\left\{0.1,0.5,1.5\right\}$
+  - $\beta$ (Slope) $\in\left\{0.1,0.5,1,1.5\right\}$
 - $k_0$ (Splice point) fixed at $10$
 
 for a total of 7,200 simulated networks
