@@ -1,4 +1,4 @@
-```{r}
+```{r, cache=FALSE}
 knitr::opts_chunk$set(dev.args = list(bg = "transparent"))
 library(paletteer)
 library(Rcpp)
@@ -15,7 +15,9 @@ if(file.exists('phd/AppliedStats311025/scripts/funcs.R')){
 }else if(file.exists('scripts/funcs.R')){
   source('scripts/funcs.R')
 }
+```
 
+```{r, cache=TRUE}
 invisible(ggplot() + geom_blank())
 set.seed(1234)
 theme_callout <- function() {
@@ -84,7 +86,11 @@ theme_presentation <- function() {
 ```
 
 
-## Networks
+```{r}
+knitr::opts_chunk$set(dev.args = list(bg = "transparent"))
+```
+
+## Networks {visibility="hidden"}
 
 :::{.notes}
 
@@ -117,7 +123,7 @@ theme_presentation <- function() {
 ::::{.column width="50%"}
 
 
-```{r, out.width="100%"}
+```{r, out.width="100%", cache=TRUE}
 #| fig-width: 3
 #| fig-asp: 0.5
 
@@ -163,7 +169,7 @@ knitr::kable(df1)
 :::{.columns}
 ::::{.column width="50%" height="50%"}
 :::::{.callout-tip title="Full Evolution"}
-```{r, fig.height="100px", fig.asp=1, results='asis'}
+```{r, fig.height="100px", fig.asp=1, results='asis', cache=TRUE}
 #| label: anim0
 #| fig-asp: 1
 n =  25
@@ -222,7 +228,7 @@ render.d3movie(pag,
 
 ::::{.column width="50%"}
 :::::{.callout-tip title="Snapshot" height="50%"}
-```{r, fig.asp=0.55, out.width="100%"}
+```{r, fig.asp=0.55, out.width="100%", cache=TRUE}
 
 ggraph(g_igraph, layout='stress') + geom_edge_link2(color='#efd6ac') + geom_edge_link0(color='#efd6ac', size=1) + 
   geom_node_point(color='#c44900') + theme_void()
@@ -260,7 +266,7 @@ knitr::opts_chunk$set(dev.args = list(bg = "transparent"))
 library(igraph)
 library(ggplot2)
 g = sample_pa(1e5, m=1)
-degs = degree(g, mode='in') + 1
+degs = igraph::degree(g, mode='in') + 1
 
 ggplot(twbfn::deg_surv(degs)) + geom_point(aes(x=degree, y=surv), color = '#efd6ac') + ylim(1e-5,1) + theme_callout()
 
@@ -528,7 +534,7 @@ Now lets take a look at that preferential attachment model so many love to claim
 ::::{.column width=30%}
 
 :::{.callout-tip title="Example"}
-```{r, fig.height="100px", fig.asp=1, results='asis'}
+```{r, fig.height="100px", fig.asp=1, results='asis', cache=TRUE}
 #| label: anim1
 n =  50
 g_igraph <- igraph::sample_pa(n, directed = FALSE)
@@ -617,7 +623,7 @@ $$
 ::::{.column width=30%}
 
 :::{.callout-tip title="Example"}
-```{r, fig.height="100px", fig.asp=1, results='asis'}
+```{r, fig.height="100px", fig.asp=1, results='asis', cache=TRUE}
 #| label: anim2
 
 
@@ -701,7 +707,7 @@ Let us first go over what we want to do
 - Obtain information about network growth from degrees alone of real data
 :::
 
-## Starting with a branching process
+## Starting with a branching process {visibility="hidden"}
 
 :::{.notes}
 To study the generalised model
@@ -722,7 +728,7 @@ $$
 This pure birth process corresponds to the growth of an individual nodes degree.
 
 
-## Equivalence to GPA
+## Equivalence to GPA {visibility="hidden"}
 
 :::{.notes}
 
@@ -742,12 +748,12 @@ Denote $\Upsilon(t)_{\downarrow x}$ the tree when treating $x$ as the root.
 
 **This construction is equivalent to the GPA model with $m=1$ and preference function $b(\cdot)$**
 
-## A limiting result
+## A limiting result {visibility="hidden"}
 
 
 :::{.notes}
 
-Rudas studied this and with results from CTBP established the following result
+@rudas07 studied this and with results from CTBP established the following result
   - for some characeteristic function, phi, we have that
   - where rho hat is the laplace transform of the density of the point process associated with the CTBP
 :::
@@ -766,7 +772,7 @@ $$
 
 and $\rho(t)$ is the density of the point process associated with $\zeta(t)$.
 
-## Getting the degree distribution
+## Getting the degree distribution {visibility="hidden"}
 
 :::{.notes}
 
@@ -798,9 +804,9 @@ $$
 $$
 
 
----
+## The degree distribution
 
-Through fairly simple calculations we get:
+@rudas07 gives us the form the the degree distribution
 
 $$
 \bar F(k) = \prod_{i=0}^k\frac{b(i)}{\lambda^*+b(i)}
@@ -821,7 +827,7 @@ $$
 We would like to pay close attention to the largest degrees as in many networks these happen to be very influential
 - The perfect application of extreme value theory
 
-Often people will just use continuous methods to study these dergee distributions either by assuming they will just work
+Often people will just use continuous methods to study these degree distributions either by assuming they will just work
 - or adding a jiggle to the points and then applying the continuous methods
 
 We want to be more precise and use machinery made for discrete data
@@ -969,7 +975,7 @@ and therefore for $b(k)\rightarrow\infty$ as $k\rightarrow\infty$
 --- 
 
 
-```{r}
+```{r, cache=TRUE}
 x = seq(0,50,length.out=100)
 y1 = twbfn::ppa_pref(x, 0.2, 1, 1e4)
 y2 = twbfn::ppa_pref(x, 1, 1, 1e4)
@@ -1052,6 +1058,10 @@ $$
 - For degree distribution to be heavy tailed and be the result of a GPA model, preference must be eventually "linear" like in the BA model
 - Empirical degree distributions are heavy-tailed but exhibit more nuanced behaviour than obtained by BA model
 
+### The goal
+
+>- Is there a preference function that reflects the observed behaviour?
+
 ## Constructing a new preference function
 
 :::{.notes}
@@ -1074,7 +1084,7 @@ We require something that is eventually linear but is flexible enough for real n
 :::{.fragment .fade-out fragment-index=1}
 **Barabási-Albert**
 $$
-b(k) = k+1
+b(k) = k+1 \qquad \mathrm{(Linear)}
 $$
 :::
 
@@ -1082,8 +1092,8 @@ $$
 **Proposed Model**
 $$
 b(k) = \begin{cases}
-k^\alpha + \varepsilon, &k\le k_0\\
-k_0^\alpha + \varepsilon + \beta(k-k_0), &k>k_0
+k^\alpha + \varepsilon, &k\le k_0 &\mathrm{(Polynomial)}\\
+k_0^\alpha + \varepsilon + \beta(k-k_0), &k>k_0&\mathrm{(Linear)}
 \end{cases}
 $$
 :::
@@ -1095,7 +1105,7 @@ $$
 :::::{.column width="50%"}
 ::::{.r-stack height="50%"}
 :::{.fragment .fade-out fragment-index=1}
-```{r}
+```{r, cache=TRUE}
 knitr::opts_chunk$set(dev.args = list(bg = "transparent"))
 
 x = seq(0,10,l=100)
@@ -1108,7 +1118,7 @@ ggplot() + geom_line(aes(x=x,y=y), lwd=1)+ylim(0,10) + theme_classic() +theme(as
 
 :::{.fragment .fade-in fragment-index=1}
 
-```{r}
+```{r, cache=TRUE}
 library(ggbrace)
 knitr::opts_chunk$set(dev.args = list(bg = "transparent"))
 k0=5
@@ -1170,8 +1180,10 @@ Shown here are some examples of the shape of distributions from the model with v
 All guaranteed to be in the  Fréchet, aligning with resultsf from @Lee24
 :::
 
+![](images/survplot.webp){fig-align="center"}
 
-```{r}
+
+```{r, cache=TRUE, eval=FALSE}
 
 as = c(0.5,1,1.5)
 bs = c(0.5,1,1.5)
@@ -1207,14 +1219,18 @@ ggplot(data = pars) + geom_line(aes(x=(x+1),y=surv, linetype=as.character(b),col
   facet_grid(eps~a,labeller = labeller, scales='free')
 ```
 
-## Tail behaviour
+
+
+
+
+## Tail behaviour {visibility="hidden"}
 
 :::{.notes}
 Here are some heatmaps of the tail indices for various parameter choices and how they change with respect to (,)
 - the red line indicates those parameter choices that give the same tail index as the BA model
 :::
 
-```{r}
+```{r, cache=TRUE}
 #| fig-width: 8
 #| fig-height: 4
 
@@ -1254,24 +1270,27 @@ All limiting degree distributions produced by this model are  Fréchet with tail
 ## Simulation Study - set up
 
 :::{.notes}
-To investigate the link betweent he preference function and the degrees
+To investigate the link between the preference function and the degrees
 
 - Do a simulation study to establish if the parameters are identifiable from only the degrees
 
 :::
  
-1. Simulate networks
-2. Use likelihood to fit model
-3. Recover parameters
+### The data
 
-### The simulated data
+Consists of 100 networks for each combination of the following:
 
-- 100,000 nodes
+- 2 network sizes - 10,000 and 100,000
 - 36 parameter combinations
-- $k_0$ fixed at $20$
-- Only using final degrees
+  - $\alpha$ (Power) $\in\left\{0.5, 1,1.5\right\}$
+  - $\varepsilon$ (Zero appeal) $\in\left\{0.1,0.5,1\right\}$
+  - $\beta$ (Slope) $\in\left\{0.1,0.5,1.5\right\}$
+- $k_0$ (Splice point) fixed at $10$
 
----
+for a total of 7,200 simulated networks
+
+
+## {visibility="hidden"}
 
 ### The likelihood
 
@@ -1294,7 +1313,56 @@ k_0 &\sim \text{U}(1,10,000),\\
 Now we use an adaptive Metropolis-Hastings to obtain posterior samples
 
 
-## Model fits
+
+## Parameter recovery (Power and slope)
+
+
+:::{.columns}
+
+::::{.column width=40%}
+
+![](images/alpha_means.jpg)
+
+
+::::
+::::{.column width=20%}
+
+::::
+
+::::{.column width=40%}
+
+
+![](images/beta_means.jpg)
+
+::::
+
+:::
+
+## Parameter recovery (Zero appeal and splice point)
+
+:::{.columns}
+
+::::{.column width=40%}
+![](images/eps_means.jpg)
+
+::::
+::::{.column width=20%}
+
+::::
+
+::::{.column width=40%}
+
+
+![](images/k0_means.jpg)
+
+::::
+
+:::
+
+
+
+
+## Model fits {visibility="hidden"}
 
 :::{.notes}
  Here are some example of the model fitted to some of the simulated data
@@ -1341,7 +1409,7 @@ ggpubr::annotate_figure(fig, bottom='Degree', left='Survival')
 ```
 
 
-```{r, fig.asp=0.5, fig.dpi=100, cache=FALSE, out.width='75%', message=FALSE,dev = "png"}
+```{r, fig.asp=0.5, fig.dpi=100, cache=TRUE, out.width='75%', message=FALSE,dev = "png"}
 
 knitr::opts_chunk$set(dev.args = list(bg = "transparent"))
 
@@ -1412,52 +1480,20 @@ pa = ggplot(data=full_pars) + geom_density_ridges(aes(x=a,y=as.character(true_b)
 
 ```
 
-## The results
 
-:::{.notes}
-In the following slides we show that the model parameters are recovered well from the degrees
-- In most cases highly concentrated around the true values
-- Cases where they are not are either because the threshold value is not reached in the simulation or an identifiability issue
-  - alpha=beta=1 can identify the threshold or it goes to zero/max(data) and alpha/beta becomes a free parameter
+## Preference recovery
+
+:::{.columns}
+::::{.column width=33%}
+![](images/MCI_pref.jpg)
+::::
+::::{.column width=34%}
+![](images/MCII_pref.jpg)
+::::
+::::{.column width=33%}
+![](images/MCIII_pref.jpg)
+::::
 :::
-
-#### Posterior of $\alpha$  {style="text-align: center;font-size: 200%  !important;"}
-
-```{r, fig.asp=.5, fig.dpi=100, cache=FALSE, out.width='75%', message=FALSE,dev = "png"}
-knitr::opts_chunk$set(dev.args = list(bg = "transparent"))
-
-pa
-```
-## The results
-
-#### Posterior of $\varepsilon$  {style="text-align: center;font-size: 200%  !important;"}
-
-```{r, fig.asp=.5, fig.dpi=100, cache=FALSE, out.width='75%', message=FALSE,dev = "png"}
-knitr::opts_chunk$set(dev.args = list(bg = "transparent"))
-
-peps
-```
-
-## The results
-
-#### Posterior of  $k_0$  {style="text-align: center;font-size: 200%  !important;"}
-
-
-```{r, fig.asp=.5, fig.dpi=100, cache=FALSE, out.width='75%', message=FALSE,dev = "png"}
-knitr::opts_chunk$set(dev.args = list(bg = "transparent"))
-
-pk0
-```
-
-## The results
-
-####  Posterior of $\beta$ {style="text-align: center;font-size: 200%  !important;"}
-
-```{r, fig.asp=.5, cache=FALSE,fig.dpi=100, out.width='75%', message=FALSE,dev = "png"}
-knitr::opts_chunk$set(dev.args = list(bg = "transparent"))
-
-pb
-```
 
 
 
@@ -1509,7 +1545,7 @@ We will fit the model and compare it to the mixture model.
 we can see that the model performs similarly and sometimes better than the pw model and captures the tail especially well
 :::
 
-```{r, warning=FALSE}
+```{r, warning=FALSE, cache=TRUE}
 #| fig-width: 4
 knitr::opts_chunk$set(dev.args = list(bg = "transparent"))
 mixfits = readRDS('results/mixfits.rds')
@@ -1555,19 +1591,19 @@ for(j in 1:length(selected)){
 ::::{.column style="text-align: center; width:33%;"}
 
 {{<fa globe>}}
-```{r, warning=FALSE, fig.asp=1 }
+```{r, warning=FALSE, fig.asp=1 , cache=TRUE}
 
 plots[[1]]+ theme(text=element_text(size=35))
 ```
 ::::
 ::::{.column style="text-align: center;width:33%;"}
 {{<fa plane>}}
-```{r, warning=FALSE, fig.asp=1 }
+```{r, warning=FALSE, fig.asp=1 , cache=TRUE}
 
 plots[[2]]+ theme(text=element_text(size=35))
 ```
 
-```{r, fig.asp=0.5 }
+```{r, fig.asp=0.5 , cache=TRUE}
 
 knitr::opts_chunk$set(dev.args = list(bg = "transparent"))
 legplot = ggplot(data.frame(x = c(1,1), y = c(1,1), colour = c('PA', 'Discrete Piecewise ')),
@@ -1595,14 +1631,14 @@ legplot = ggplot(data.frame(x = c(1,1), y = c(1,1), colour = c('PA', 'Discrete P
 ::::
 ::::{.column style="text-align: center;width:33%;"}
 {{<fa y>}}
-```{r, warning=FALSE, fig.asp=1}
+```{r, warning=FALSE, fig.asp=1, cache=TRUE}
 
 plots[[3]]+ theme(text=element_text(size=35))
 ```
 ::::
 :::
 
-```{r, fig.dpi=70}
+```{r, fig.dpi=70, cache=TRUE}
 legplot
 ```
 
@@ -1703,11 +1739,13 @@ plts[[3]] + theme(text=element_text(size=35))
 - Incorporate more complex behaviour into the growth model
 - Extend theory beyond that of trees
 
+- Fit model to non-tree simulations and establish connection between parameters.
+
 
 ## Thank you
 
 ### arXiv pre-print 
-```{r, out.width="20%"}
+```{r, out.width="20%", cache=TRUE}
 plot(qrcode::qr_code("https://arxiv.org/abs/2506.18726"), col=c(NA,"#432534"))
 ```
 

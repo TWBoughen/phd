@@ -7,6 +7,8 @@ date: 2025/10/31
 date-format: long
 format: 
   revealjs:
+    filters:
+      - pdf-to-image
     self_contained: true
     embed-resources: true
     mathjax: 
