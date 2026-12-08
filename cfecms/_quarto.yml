@@ -30,7 +30,7 @@ format:
     slide-number: c/t
     fontawesome: true
     background-size: contain
-    footer: Beyond the Descriptive Modelling of Degrees - Thomas Boughen
+    footer: A spliced preferential attachment model for degree distributions in networks - Thomas Boughen
 knitr: 
   opts_chunk: 
     R.options:
