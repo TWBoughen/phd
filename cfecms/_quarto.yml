@@ -3,6 +3,8 @@ title: "A spliced preferential attachment model for degree distributions in netw
 # subtitle: "A tail realisitc approach to modelling degree distributions and inferring growth mechanisms"
 author: 
   - name: Thomas Boughen
+    affiliations:
+      - name: Newcastle University 
 date: 2026/12/12
 date-format: long
 format: 
@@ -61,6 +63,10 @@ include-in-header:
           left: 50%;
           -ms-transform: translateY(-50%), translateX(-50%);
           transform: translateY(-50%), translateX(-50%);
+        }
+        .reveal .columns>.column:last-child>:not(ul,ol) {
+          margin-right: 0;
+          margin-left: 0;
         }
         </style>
 

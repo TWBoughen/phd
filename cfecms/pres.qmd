@@ -1836,6 +1836,8 @@ plts[[3]] + theme(text=element_text(size=35))
 - Only consider degrees in the snapshot
 - Assume a fairly restrictive model (pure birth)
 
+\newline
+
 - Look beyond just the degrees
 - Incorporate more complex behaviour into the growth model
 - Extend theory beyond that of trees
@@ -1845,12 +1847,35 @@ plts[[3]] + theme(text=element_text(size=35))
 
 ## Thank you
 
-**Pre-print[@Boughen26] on ArXiv**
+:::{.columns}
+::::{.column width="33%"}
+[**Pre-print[@Boughen26]**]{.r-stack}
 
-```{r, out.width="20%", cache=TRUE}
+```{r, out.width="100%", cache=TRUE}
+#| fig-align: center
 plot(qrcode::qr_code("https://arxiv.org/abs/2506.18726"), col=c(NA,"#432534"))
 ```
+::::
 
+::::{.column width="33%"}
+[**LinkedIn**]{.r-stack}
+
+```{r, out.width="100%", cache=TRUE}
+#| fig-align: center
+plot(qrcode::qr_code("https://www.linkedin.com/in/twboughen/"), col=c(NA,"#4545ff"))
+```
+::::
+
+::::{.column width="33%"}
+[**Slides**]{.r-stack}
+
+```{r, out.width="100%", cache=TRUE}
+#| fig-align: center
+plot(qrcode::qr_code("https://twboughen.github.io/phd/cfecms/pres"), col=c(NA,"#c44900ff"))
+```
+::::
+
+:::
 ### References
 
 
