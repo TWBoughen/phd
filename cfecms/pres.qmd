@@ -1871,7 +1871,7 @@ plot(qrcode::qr_code("https://www.linkedin.com/in/twboughen/"), col=c(NA,"#4545f
 
 ```{r, out.width="100%", cache=TRUE}
 #| fig-align: center
-plot(qrcode::qr_code("https://twboughen.github.io/phd/cfecms/pres"), col=c(NA,"#c44900ff"))
+plot(qrcode::qr_code("https://twboughen.github.io/phd/cfecms"), col=c(NA,"#c44900ff"))
 ```
 ::::
 
