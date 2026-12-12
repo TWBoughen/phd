@@ -371,7 +371,7 @@ print(asc_plt)
 ```
 
 >$$
-K\sim \text{Pareto}(\gamma)
+K\sim \text{Zipf}(\gamma)
 $$
 >$$
 ~
@@ -399,7 +399,7 @@ fl_plt
 ```
 
 >$$
-K|K>u \sim \text{GP}(\xi, \sigma)
+K|K>u \sim \text{IGP}(\xi, \sigma)
 $$
 >$$
 ~
@@ -431,10 +431,10 @@ rea_plt+theme_presentation()
 ```
 
 >$$
-K|K< u \sim \text{Pareto}(\gamma)
+K|K< u \sim \text{Zipf}(\gamma)
 $$
 >$$
-K|K>u \sim \text{GP}(\xi, \sigma)
+K|K>u \sim \text{IGP}(\xi, \sigma)
 $$
 > Estimate $(\gamma, u, \xi, \sigma)$
 ::::
@@ -478,12 +478,12 @@ $$
 **Integer Generalised Pareto**
 
 >$$
-F(k)= 1-\left(1+\frac{\xi(k-u)}{\sigma +\xi u}\right)_+^{-1/\xi}, \qquad k=u+1,\ldots
+F(k| k>u)= 1-\left(1+\frac{\xi(k-u)}{\sigma +\xi u}\right)_+^{-1/\xi}, \qquad k=u+1,\ldots
 $$
 ::::
 :::
 
-Using this model @Lee24 found that networks often have a heavy tail but not quite as heavy as implied by the body.
+Real networks often have a heavy tail but not quite as heavy as implied by the body [@Lee24]
 
 ## Why care about scale-freeness?
 
@@ -509,15 +509,18 @@ but
 
 >Real networks don't appear to be pure power law
 
-We need something more *general*
+Modelling degrees does not give growth information
 
+::::
+
+::::{.fragment}
+>**Goal: Model degrees, get growth information**
 ::::
 
 
 
 
-
-## Preferential Attachment
+## Linear Preferential Attachment
 
 :::{.notes}
 
@@ -596,7 +599,7 @@ render.d3movie(pag,
 2. Connects to $m$ existing nodes with weights $\pi_i$:
 
 $$
-\pi_i = \left. k_i \middle/ \sum_j k_j \right.
+\pi_i = \left. k_i \Bigg/ \sum_j k_j \right.
 $$
 where $k_i$ is degree of node $i$.
 :::
@@ -611,8 +614,7 @@ where $k_i$ is degree of node $i$.
 $$
 
 
-
-## General Preferential Attachment
+## Polynomial Preferential Attachment
 
 :::{.notes}
 - We make it more general by simply changing the $k+1$ to be instead a general function of the in-degree.
@@ -627,14 +629,15 @@ $$
 
 :::{.callout-tip title="Example"}
 ```{r, fig.height="100px", fig.asp=1, results='asis', cache=TRUE}
-#| label: anim2
+#| label: anim3
 
 
 n =  50
-g_igraph <- sample_pa(n, directed = FALSE)
+g_igraph <- twbfn::sample_ppa_tree(n-1, 0.5,1,100)
 
 
 el = as_edgelist(g_igraph)
+el=el[el[,1]!=el[,2],]
 pag <- network.initialize(n)
 
 add.edges.active(pag, tail = el[,2], head=el[,1], onset = 2:(nrow(el)+1), terminus = rep(Inf, nrow(el)))
@@ -687,16 +690,122 @@ render.d3movie(pag,
 2. Connects to $m$ existing nodes with weights $\pi_i$:
 
 $$
-\pi_i = \left. b(k_i) \middle/ \sum_j b(k_j) \right.
+\pi_i = \left. k_i^\alpha \Bigg/ \sum_j k_j^\alpha \right.
 $$
 where $k_i$ is degree of node $i$.
 :::
 
 ::::
 
-How do we study the degree distribution of this?
+
+**Heavy tails only if $\alpha=1$**
+
+$$
+\alpha <1 \text{ : light-tailed} \qquad\alpha =1 \text{ : linear} \qquad\alpha>1\text{ : degenerate}
+$$
+
+
 
 :::::
+
+
+
+## General Preferential Attachment
+
+:::{.notes}
+- We make it more general by simply changing the $k+1$ to be instead a general function of the in-degree.
+- This should allow for much more flexible behaviour that can potentially match that of real networks
+
+- But, how do we study this given how general it is
+
+:::
+
+:::::{.columns}
+::::{.column width=30%}
+
+:::{.callout-tip title="Example"}
+```{r, fig.height="100px", fig.asp=1, results='asis', cache=TRUE}
+#| label: anim2
+
+
+n =  50
+g_igraph <- twbfn::sample_ppa_tree(n-1, 1,0.5,5)
+
+
+el = as_edgelist(g_igraph)
+el=el[el[,1]!=el[,2],]
+pag <- network.initialize(n)
+
+add.edges.active(pag, tail = el[,2], head=el[,1], onset = 2:(nrow(el)+1), terminus = rep(Inf, nrow(el)))
+activate.vertices(pag, onset=1:n, terminus = rep(Inf,n))
+
+slice.par<-list(start=1,end=n,interval=1,
+                aggregate.dur=1,rule='earliest')
+reconcile.vertex.activity(pag)
+reconcile.edge.activity(pag)
+
+
+layout_static <- gplot.layout.kamadakawai(pag, layout.par = NULL)
+network::set.vertex.attribute(pag, "x", layout_static[,1])
+network::set.vertex.attribute(pag, "y", layout_static[,2])
+compute.animation(pag,
+                  seed.coords = layout_static,
+                  animation.mode = 'useAttribute',
+                  slice.par = list(start = 1, end = n, interval = 1, aggregate.dur = 1, rule = 'latest'))
+
+
+render.d3movie(pag,
+               verbose = FALSE,
+               output.mode = 'inline',
+               d3.options = list(animateOnLoad=TRUE, slider=FALSE, durationControl=FALSE, margin=list(x=0,y=0),
+                                 ani.height=100, ani.width=100, loop=TRUE),
+               vertex.col = '#c44900',
+               edge.col = '#efd6ac',
+               displaylabels = FALSE,
+               bg = NA,
+               vertex.cex = 1,
+               vertex.lwd = 0,
+               durationControl = FALSE,
+               ani.height = 100,
+               ain.width=100,
+               loop=TRUE,
+               slice.par = list(start = 1, end = n, interval = 1, aggregate.dur = 1, rule = 'latest'))
+
+
+```
+:::
+::::
+
+::::{.column width=70%}
+### Steps
+
+
+
+:::{.blockquote}
+1. Node added to network
+2. Connects to $m$ existing nodes with weights $\pi_i$:
+
+$$
+\pi_i = \left. b(k_i) \Bigg/ \sum_j b(k_j) \right.
+$$
+where $k_i$ is degree of node $i$.
+:::
+
+::::
+
+:::::
+
+## The degree distribution
+
+@rudas07 gives us the form of the degree distribution
+
+$$
+\Large{\bar F(k) = \prod_{i=0}^k\frac{b(i)}{\lambda^*+b(i)}}
+$$
+
+where $\lambda^*$ satisfies $\sum_{k=0}^\infty \prod_{i=0}^k\frac{b(i)}{\lambda^* + b(i)} = 1$
+
+>**What effect does $b(\cdot)$ have on this degree distribution, particularly in the tail?**
 
 ## Aims
 
@@ -706,7 +815,7 @@ Let us first go over what we want to do
 
 :::{.v-center-container}
 - Connect preference function to tail behaviour of limiting degree distribution
-- Propose a flexible tail-realistic model for networks degrees
+- Propose a flexible tail-realistic model for network degrees
 - Obtain information about network growth from degrees alone of real data
 :::
 
@@ -807,21 +916,6 @@ $$
 $$
 
 
-## The degree distribution
-
-@rudas07 gives us the form the the degree distribution
-
-$$
-\bar F(k) = \prod_{i=0}^k\frac{b(i)}{\lambda^*+b(i)}
-$$
-
-where $\lambda^*$ satisfies 
-
-$$
-\hat \rho(\lambda^*) = \sum_{k=0}^\infty \prod_{i=0}^k\frac{b(i)}{\lambda^* + b(i)} = 1
-$$
-
-**What effect does $b(\cdot)$ have on this degree distribution, particularly in the tail?**
 
 ## Studying the tail{.r-fit-text}
 
@@ -849,10 +943,11 @@ As this is a discrete distribution we need some new machinery.
 
 :::{.columns}
 ::::{.column width="50%"}
-[**Fréchet (heavy tailed)**]{.r-stack}
+[**Heavy tailed**]{.r-stack}
 
 >$$
-\bar F(x) = x^{-\gamma} \mathcal L(x)
+\bar F(x) = x^{-\gamma} \mathcal L(x)\\
+.
 $$
 e.g. Pareto, Cauchy, Lévy
 
@@ -860,7 +955,7 @@ e.g. Pareto, Cauchy, Lévy
 ::::
 
 ::::{.column width="50%"}
-[**Gumbel (light-tailed)**]{.r-stack}
+[**Light tailed**]{.r-stack}
 
 >$$
 \lim_{x\rightarrow\infty}\frac{\bar F (x + t a(x))}{\bar F(x)}= e^{-t}
@@ -869,12 +964,12 @@ e.g. Exponential, Normal, Gamma
 ::::
 
 
-- The  Fréchet is equivalent to regular variation with tail-index $\gamma$
-- Power-law falls into the  Fréchet MDA with $\mathcal L(x)=1$
+- Heavy tailed is equivalent to regular variation with tail-index $\gamma$
+- Power-law is heavy tailed with $\mathcal L(x)=1$
 
-*All continuous distributions with infinite right endpoint fall into one of these.*
+*Most common continuous distributions with infinite right endpoint fall into one of these.*
 
-**Many discrete distributions don't satisfy the conditions to belong to an MDA**
+**Many common discrete distributions don't belong to either**
 :::
 
 
@@ -900,7 +995,7 @@ $$
 
 :::{.columns}
 ::::{.column width="33%"}
- [**Fréchet (heavy tailed)**]{.r-stack}
+ [**Heavy tailed**]{.r-stack}
 
 >$$
 \lim_{k\rightarrow\infty} \Omega(F,k) = 1/\alpha
@@ -909,10 +1004,10 @@ $$
 >$$
 \lim_{k\rightarrow\infty} \frac{\bar F(k+1)}{\bar F(k)} = 1
 $$
-
+*e.g. Zipf, IGP*
 ::::
 ::::{.column width="33%"}
-[**Gumbel(light tailed)**]{.r-stack}
+[**Light tailed**]{.r-stack}
 
 >$$
 \lim_{k\rightarrow\infty} \Omega(F,k) = 0
@@ -921,20 +1016,22 @@ $$
 >$$
 \lim_{k\rightarrow\infty} \frac{\bar F(k+1)}{\bar F(k)} = 1
 $$
+*e.g. Discrete Weibull*
 ::::
 
 
 
 ::::{.column width="33%"}
-[**Recoverable to Gumbel**]{.r-stack}
+[**Almost light tailed**]{.r-stack}
 
 >$$
 \lim_{k\rightarrow\infty} \Omega(F,k) = 0
 $$
 >*and*
 >$$
-\lim_{k\rightarrow\infty} \frac{\bar F(k+1)}{\bar F(k)} \neq 1
+\lim_{k\rightarrow\infty} \frac{\bar F(k+1)}{\bar F(k)} < 1
 $$
+*e.g. Geometric, Poisson *
 ::::
 
 :::
@@ -968,11 +1065,11 @@ $$
 
 and therefore for $b(k)\rightarrow\infty$ as $k\rightarrow\infty$
 
->- $\bar F (k)$ is regularly varying (**Fréchet MDA**) if and only if $\lim_{k\rightarrow \infty}[b(k+1)-b(k)] = \nu >0$, in which case the tail index is $\lambda^*/\nu$ 
->- $\bar F(k)$ is light-tailed (**Gumbel MDA**) if and only if $\lim_{k\rightarrow \infty}[b(k+1)-b(k)]=0$.
+>- $\bar F (k)$ is heavy tailed with exponent $\lambda^*/\nu$ $\iff$ $\lim_{k\rightarrow \infty}[b(k+1)-b(k)] = \nu >0$
+>- $\bar F(k)$ is light-tailed  $\iff$  $\lim_{k\rightarrow \infty}[b(k+1)-b(k)]=0$
 
 
-*Note that if $\lim_{k\rightarrow\infty} b(k)<\infty$, then $\bar F(k)$ is recoverable to the Gumbel MDA.*
+*Note that if $\lim_{k\rightarrow\infty} b(k)<\infty$, then $\bar F(k)$ is almost light tailed.*
 
 
 --- 
@@ -996,9 +1093,9 @@ p3 = ggplot(data=df, aes(x=x)) + geom_line(aes(y=y3), colour='darkred',linewidth
 :::{.columns}
 ::::{.column width="33%"}
 
->**Barabási-Albert (BA)**
+>**Linear PA**
 >$$
-b(k) = k+1
+b(k) = k
 >$$
 >```{r}
 >p2
@@ -1009,13 +1106,13 @@ b(k) = k+1
 >$$
 \lim_{k\rightarrow\infty} \frac{\bar F(k+1)}{\bar F(k)} = 1
 >$$
-> Fréchet, with index 2
+> Heavy tailed, with exponent 2
 ::::
 ::::{.column width="33%"}
 
->**Polynomial**
+>**Polynomial PA**
 >$$
-b(k) = (k+1)^\alpha, \quad \alpha\in (0,1)
+b(k) = k^\alpha, \quad \alpha\in (0,1)
 >$$
 >```{r}
 >p1
@@ -1026,14 +1123,14 @@ b(k) = (k+1)^\alpha, \quad \alpha\in (0,1)
 >$$
 \lim_{k\rightarrow\infty} \frac{\bar F(k+1)}{\bar F(k)} = 1
 >$$
->Gumbel 
+>Light tailed 
 
 ::::
 
 
 ::::{.column width="33%"}
 
->**Uniform**
+>**Uniform attachment**
 >$$
 b(k) = c, \quad c>0
 $$
@@ -1044,9 +1141,9 @@ $$
 \lim_{k\rightarrow\infty} \Omega(F,k) = 0
 $$
 >$$
-\lim_{k\rightarrow\infty} \frac{\bar F(k+1)}{\bar F(k)} \neq 0
+\lim_{k\rightarrow\infty} \frac{\bar F(k+1)}{\bar F(k)} =1/2<1
 $$
->Recoverable to Gumbel 
+>Almost light tailed
 ::::
 
 :::
@@ -1055,15 +1152,17 @@ $$
 
 ### Main result
 
->- $\bar F (k)$ is regularly varying (**Fréchet MDA**) if and only if $\lim_{k\rightarrow \infty}[b(k+1)-b(k)] = \nu >0$, in which case the tail index is $\lambda^*/\nu$ 
->- $\bar F(k)$ is light-tailed (**Gumbel MDA**) if and only if $\lim_{k\rightarrow \infty}[b(k+1)-b(k)]=0$.
+>
+\begin{gather*}
+\text{ Heavy tailed degrees from GPA}\\
+\iff\\
+b(k) \text{ eventually "linear"}
+\end{gather*}
 
-- For degree distribution to be heavy tailed and be the result of a GPA model, preference must be eventually "linear" like in the BA model
-- Empirical degree distributions are heavy-tailed but exhibit more nuanced behaviour than obtained by BA model
 
-### The goal
+### What's next
 
->- Is there a preference function that reflects the observed behaviour?
+> Is there a preference function that reflects the observed behaviour?
 
 ## Constructing a new preference function
 
@@ -1085,18 +1184,18 @@ We require something that is eventually linear but is flexible enough for real n
 
 ::::{.r-stack}
 :::{.fragment .fade-out fragment-index=1}
-**Barabási-Albert**
+**Linear PA**
 $$
-b(k) = k+1 \qquad \mathrm{(Linear)}
+b(k) = k \qquad \mathrm{(Linear)}
 $$
 :::
 
 :::{.fragment .fade-in fragment-index=1}
-**Proposed Model**
+**Spliced preferential attachment**
 $$
 b(k) = \begin{cases}
 k^\alpha + \varepsilon, &k\le k_0 &\mathrm{(Polynomial)}\\
-k_0^\alpha + \varepsilon + \beta(k-k_0), &k>k_0&\mathrm{(Linear)}
+k_0^\alpha + \varepsilon + \beta(k-k_0), &k>k_0&\text{(Eventually linear)}
 \end{cases}
 $$
 :::
@@ -1158,18 +1257,13 @@ ggplot() +
 ::::{.r-stack}
 
 :::{.fragment .fade-out fragment-index=1}
-$$
-\bar F(k) = \frac{2}{(k+2)(k+3)}
-$$
+>Heavy tailed with exponent 2
+
 :::
 
 :::{.fragment .fade-in fragment-index=1}
-$$
-\bar F(k) = \begin{cases}
-\prod_{i=0}^{k}\frac{i^\alpha + \varepsilon}{\lambda^*+i^\alpha + \varepsilon},&k\le k_0,\\
-\left(\prod_{i=0}^{k_0-1}\frac{i^\alpha + \varepsilon}{\lambda^*+i^\alpha + \varepsilon}\right)\frac{\Gamma(\lambda^*+k_0^\alpha + \varepsilon)/\beta)}{\Gamma\left((k_0^\alpha + \varepsilon)/\beta\right)} \frac{\Gamma\left(k-k_0 + 1 +\frac{k_0^\alpha + \varepsilon}{\beta}\right)}{\Gamma\left(k-k_0 + 1 +\frac{\lambda^* +k_0^\alpha + \varepsilon}{\beta}\right)},&k > k_0,
-\end{cases}
-$$
+> Heavy tailed with exponent $\lambda^*/\beta$
+
 :::
 
 ::::
@@ -1185,8 +1279,6 @@ All guaranteed to be in the  Fréchet, aligning with results from @Lee24
 
 ![](images/survplot.webp){fig-align="center"}
 
-
-**Fréchet with index** $\lambda^*/\beta$
 
 ```{r, cache=TRUE, eval=FALSE}
 
@@ -1272,7 +1364,7 @@ ggplot(pars) + geom_raster(aes(x=a,y=b,fill=b/lambda)) +
 
 All limiting degree distributions produced by this model are  Fréchet with tail-index $\lambda^*/\beta$.
 
-## Simulation Study - set up
+## Simulation Study - set up{visibility="hidden"}
 
 :::{.notes}
 To investigate the link between the preference function and the degrees
@@ -1295,7 +1387,7 @@ Consists of 100 networks for each combination of the following:
 for a total of 7,200 simulated networks
 
 
-## {visibility="hidden"}
+## Likelihood and priors {visibility="hidden"}
 
 ### The likelihood
 
@@ -1319,7 +1411,7 @@ Now we use an adaptive Metropolis-Hastings to obtain posterior samples
 
 
 
-## Parameter recovery (Power and slope)
+## Parameter recovery (Power and slope){visibility="hidden"}
 
 
 :::{.columns}
@@ -1343,7 +1435,7 @@ Now we use an adaptive Metropolis-Hastings to obtain posterior samples
 
 :::
 
-## Parameter recovery (Zero appeal and splice point)
+## Parameter recovery (Zero appeal and splice point){visibility="hidden"}
 
 :::{.columns}
 
@@ -1486,7 +1578,9 @@ pa = ggplot(data=full_pars) + geom_density_ridges(aes(x=a,y=as.character(true_b)
 ```
 
 
-## Preference recovery
+## Recovery of preference function
+
+Simulated networks with known b(·), fitted using only the final degrees
 
 :::{.columns}
 ::::{.column width=33%}
@@ -1503,7 +1597,7 @@ pa = ggplot(data=full_pars) + geom_density_ridges(aes(x=a,y=as.character(true_b)
 
 
 
-## Real Data
+## Real Data 
 
 
 :::{.notes}
@@ -1608,10 +1702,10 @@ plots[[1]]+ theme(text=element_text(size=35))
 plots[[2]]+ theme(text=element_text(size=35))
 ```
 
-```{r, fig.asp=0.5 , cache=TRUE}
+```{r, fig.asp=0.5 , cache=FALSE}
 
 knitr::opts_chunk$set(dev.args = list(bg = "transparent"))
-legplot = ggplot(data.frame(x = c(1,1), y = c(1,1), colour = c('PA', 'Discrete Piecewise ')),
+legplot = ggplot(data.frame(x = c(1,1), y = c(1,1), colour = c('Spliced preferential attachment', 'Discrete Piecewise ')),
        aes(x, y, fill = colour)) +
   geom_point(shape = 21, size = 0) +  # use a shape that uses fill
   guides(fill = guide_legend(override.aes = list(size = 10)))  +
@@ -1622,7 +1716,7 @@ legplot = ggplot(data.frame(x = c(1,1), y = c(1,1), colour = c('PA', 'Discrete P
     legend.position = c(.5, .5),
     legend.direction = 'horizontal',
     legend.title = element_blank(),
-    legend.text = element_text(size = 30),
+    legend.text = element_text(size = 25),
     legend.key = element_rect(fill = NA),
     panel.grid = element_blank(),
     plot.background = element_rect(fill=NA),
@@ -1643,7 +1737,9 @@ plots[[3]]+ theme(text=element_text(size=35))
 ::::
 :::
 
-```{r, fig.dpi=70, cache=TRUE}
+```{r, fig.dpi=70, cache=FALSE}
+#| fig-align: center
+ 
 legplot
 ```
 
@@ -1732,7 +1828,7 @@ plts[[3]] + theme(text=element_text(size=35))
   - Bounded $\rightarrow$ recoverable to Gumbel (light tail)
 - Proposed preference function gives tail-realistic degree distributions
 - Parameters recovered from degrees alone in simulated networks
-- Can learn about real networks growth from snapshot of degrees
+- Can learn about real network growth from snapshot of degrees
 
 ## Limitations and Future work
 
@@ -1749,7 +1845,8 @@ plts[[3]] + theme(text=element_text(size=35))
 
 ## Thank you
 
-### arXiv pre-print 
+**Pre-print[@Boughen26] on ArXiv**
+
 ```{r, out.width="20%", cache=TRUE}
 plot(qrcode::qr_code("https://arxiv.org/abs/2506.18726"), col=c(NA,"#432534"))
 ```

@@ -3,10 +3,12 @@ title: "A spliced preferential attachment model for degree distributions in netw
 # subtitle: "A tail realisitc approach to modelling degree distributions and inferring growth mechanisms"
 author: 
   - name: Thomas Boughen
-date: 2025/10/31
+date: 2026/12/12
 date-format: long
 format: 
   revealjs:
+    output-file: "index"
+    output-ext: "html"
     filters:
       - pdf-to-image
     self_contained: true
@@ -42,6 +44,7 @@ execute:
   fig-format: svg
   fig-bg: "transparent"
 bibliography: refs.bib
+csl: apa.csl
 include-in-header: 
   text: |
         <style>
@@ -50,6 +53,14 @@ include-in-header:
           justify-content: center;
           align-items: center;
           height: 90%;
+        }
+        .center-xy {
+          margin: 0;
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          -ms-transform: translateY(-50%), translateX(-50%);
+          transform: translateY(-50%), translateX(-50%);
         }
         </style>
 
