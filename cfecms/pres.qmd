@@ -1,4 +1,4 @@
-```{r, cache=FALSE}
+```{r, cache=TRUE}
 knitr::opts_chunk$set(dev.args = list(bg = "transparent"))
 library(paletteer)
 library(Rcpp)
@@ -8,6 +8,7 @@ library(networkDynamic)
 library(ndtv)
 library(ggraph)
 library(intergraph)
+library(latex2exp)
 library(ggplot2)
 library(igraph)
 if(file.exists('phd/AppliedStats311025/scripts/funcs.R')){
@@ -24,29 +25,29 @@ theme_callout <- function() {
   theme_minimal(base_family = "Arial", base_size = 14) +
     theme(
       # Transparent backgrounds for blending into the callout
-      plot.background = element_rect(fill = "#432534", color = NA),
-      panel.background = element_rect(fill = "#432534", color = NA),
-      legend.background = element_rect(fill = "#432534", color = NA),
-      legend.box.background = element_rect(fill = "#432534", color = NA),
+      plot.background = element_rect(fill = NA, color = NA),
+      panel.background = element_rect(fill = NA, color = NA),
+      legend.background = element_rect(fill = NA, color = NA),
+      legend.box.background = element_rect(fill = NA, color = NA),
       
       # Text styling for dark background
-      plot.title = element_text(color = "#efd6ac", size = 20, face = "bold", hjust = 0.5),
-      plot.subtitle = element_text(color = "#efd6ac", size = 14, hjust = 0.5),
-      plot.caption = element_text(color = "#efd6ac", size = 10, hjust = 1),
-      axis.title = element_text(color = "#efd6ac", face = "bold"),
-      axis.text = element_text(color = "#efd6ac"),
+      plot.title = element_text(color = "#29B7EA", size = 20, face = "bold", hjust = 0.5),
+      plot.subtitle = element_text(color = "#29B7EA", size = 14, hjust = 0.5),
+      plot.caption = element_text(color = "#29B7EA", size = 10, hjust = 1),
+      axis.title = element_text(color = "#29B7EA", face = "bold"),
+      axis.text = element_text(color = "#29B7EA"),
       
       # Gridlines (light wheat color for contrast)
-      panel.grid.major = element_line(color = "#efd6ac55", size = 0.3),
+      panel.grid.major = element_line(color = "#29B7EA55", size = 0.3),
       panel.grid.minor = element_blank(),
       
       # Legend
-      legend.title = element_text(color = "#efd6ac", face = "bold"),
-      legend.text = element_text(color = "#efd6ac"),
+      legend.title = element_text(color = "#29B7EA", face = "bold"),
+      legend.text = element_text(color = "#29B7EA"),
       
       # Axis lines and ticks (slightly lighter for visibility)
-      axis.line = element_line(color = "#efd6ac88"),
-      axis.ticks = element_line(color = "#efd6ac88"),
+      axis.line = element_line(color = "#29B7EA88"),
+      axis.ticks = element_line(color = "#29B7EA88"),
       
       # Tight margins (avoid white edges)
       plot.margin = margin(0, 0, 0, 0)
@@ -63,19 +64,19 @@ theme_presentation <- function() {
       legend.background = element_rect(fill = "transparent", color = NA),
       
       # Text
-      plot.title = element_text(color = "#c44900", size = 20, face = "bold", hjust = 0.5),
-      plot.subtitle = element_text(color = "#432534", size = 14, face = "italic", hjust = 0.5),
-      plot.caption = element_text(color = "#432534", size = 10, hjust = 1),
+      plot.title = element_text(color = "#003A65", size = 20, face = "bold", hjust = 0.5),
+      plot.subtitle = element_text(color = "#003A65", size = 14, face = "italic", hjust = 0.5),
+      plot.caption = element_text(color = "#003A65", size = 10, hjust = 1),
       axis.title = element_text(color = "#04151f", face = "bold"),
       axis.text = element_text(color = "#04151f"),
       
       # Gridlines
-      panel.grid.major = element_line(color = "#432534", size = 0.3),
+      panel.grid.major = element_line(color = "#003A65", size = 0.3),
       panel.grid.minor = element_blank(),
       
       # Legend
       legend.title = element_text(color = "#04151f", face = "bold"),
-      legend.text = element_text(color = "#432534"),
+      legend.text = element_text(color = "#003A65"),
       
       # Axis lines and ticks
       axis.line = element_line(color = "#04151f"),
@@ -135,7 +136,7 @@ g = igraph::sample_pa(5, power=0.2, m=2)
 ggraph(g, layout='stress') +
   geom_edge_link0()+
    geom_edge_link2(arrow = arrow(length=unit(0.1,'inches')), end_cap = circle()) +
-   geom_node_point(size=5, color='#432534') + geom_node_text(aes(label=1:vcount(g)), color='#efd6ac')+
+   geom_node_point(size=5, color='#003A65') + geom_node_text(aes(label=1:vcount(g)), color='#29B7EA')+
     theme_void()
 
 df1 = data.frame(Node=1:vcount(g), 'In-Degree' = igraph::degree(g, mode='in'), 'Out-Degree'  =igraph::degree(g, mode='out'))
@@ -203,8 +204,8 @@ render.d3movie(pag,
                output.mode = 'inline',
                d3.options = list(animateOnLoad=TRUE, slider=FALSE, durationControl=FALSE, margin=list(x=0,y=0),
                                  ani.height=100, ani.width=100, loop=TRUE),
-               vertex.col = '#c44900',
-               edge.col = '#efd6ac',
+               vertex.col = '#003A65',
+               edge.col = '#29B7EA',
                displaylabels = FALSE,
                bg = NA,
                vertex.cex = 1,
@@ -230,8 +231,8 @@ render.d3movie(pag,
 :::::{.callout-tip title="Snapshot" height="50%"}
 ```{r, fig.asp=0.55, out.width="100%", cache=TRUE}
 
-ggraph(g_igraph, layout='stress') + geom_edge_link2(color='#efd6ac') + geom_edge_link0(color='#efd6ac', size=1) + 
-  geom_node_point(color='#c44900') + theme_void()
+ggraph(g_igraph, layout='stress') + geom_edge_link2(color='#29B7EA') + geom_edge_link0(color='#29B7EA', size=1) + 
+  geom_node_point(color='#003A65') + theme_void()
 
 ```
 :::::
@@ -268,7 +269,7 @@ library(ggplot2)
 g = sample_pa(1e5, m=1)
 degs = igraph::degree(g, mode='in') + 1
 
-ggplot(twbfn::deg_surv(degs)) + geom_point(aes(x=degree, y=surv), color = '#efd6ac') + ylim(1e-5,1) + theme_callout()
+ggplot(twbfn::deg_surv(degs)) + geom_point(aes(x=degree, y=surv), color = '#003A65') + ylim(1e-5,1) + theme_callout()
 
 ```
 :::
@@ -282,9 +283,9 @@ knitr::opts_chunk$set(dev.args = list(bg = "transparent"))
 
 library(igraph)
 library(ggplot2)
-ggplot(twbfn::deg_surv(degs)) + geom_point(aes(x=degree, y=surv), color = '#efd6ac') +
+ggplot(twbfn::deg_surv(degs)) + geom_point(aes(x=degree, y=surv), color = '#003A65') +
 scale_x_log10() + scale_y_log10(limits=c(1e-5,1))+
-geom_smooth(method='lm', formula=y~x, se=FALSE, aes(x=degree, y=surv), color = '#c44900', lty=2)+
+geom_smooth(method='lm', formula=y~x, se=FALSE, aes(x=degree, y=surv), color = '#29B7EA', lty=2)+
 theme_callout() 
 
 ```
@@ -295,19 +296,11 @@ theme_callout()
 Several definitions of scale-free in the literature
 
 :::{.columns}
-::::{.column width="33%"}
-[**Heavier than exponential**]{.r-stack}
-
-$$
-\bar F (k) \gg e^{-ck}
-$$
-
-::::
 
 ::::{.column width="34%"}
 [**Power-law**]{.r-stack}
 $$
-\bar F(k) \sim k^{-\gamma}
+\bar F(k) \propto k^{-\gamma}
 $$
 
 ::::
@@ -315,9 +308,20 @@ $$
 ::::{.column width="33%"}
 [**Regularly varying tail**]{.r-stack}
 
+\begin{gather*}
+ \bar F(k) = k^{-\gamma}\mathcal L (k)\\
+ k\rightarrow\infty
+\end{gather*}
+
+::::
+
+::::{.column width="33%"}
+[**Heavier than exponential**]{.r-stack}
+
 $$
- \bar F(k) = k^{-\gamma}\mathcal L (k)
+\bar F (k) \gg e^{-ck}
 $$
+
 ::::
 
 :::
@@ -364,7 +368,7 @@ a = 1.8
 x = 1:40
 y = x^-a / (sum((1:1e4)^-a))
 
-asc_plt = ggplot()+ geom_line(data=NULL,aes(x=x, y=y), colour='red') + geom_point(data=asc_surv,aes(x=degree, y=surv)) + scale_x_log10() + scale_y_log10(limits=c(min(asc_surv[-nrow(asc_surv),2]),1))+theme_presentation() + xlab('Degree') + ylab('Survival')
+asc_plt = ggplot()+ geom_line(data=NULL,aes(x=x, y=y), colour='#29B7EA') + geom_point(data=asc_surv,aes(x=degree, y=surv)) + scale_x_log10() + scale_y_log10(limits=c(min(asc_surv[-nrow(asc_surv),2]),1))+theme_presentation() + xlab('Degree') + ylab('Survival')
 
 
 print(asc_plt)
@@ -394,7 +398,7 @@ fl_plt = ggplot() + geom_point(data=fl_surv,aes(x=degree, y=surv)) + scale_x_log
 
 x = 50:500
 y = evd::pgpd(x, loc=50, scale=43.8, shape = -0.1157, lower.tail=F)*fl_surv$surv[fl_surv$degree>=50][1]
-fl_plt = fl_plt + geom_line(data=NULL,aes(x=x, y=y), colour='red')+theme_presentation() + xlab('Degree') + ylab('Survival')
+fl_plt = fl_plt + geom_line(data=NULL,aes(x=x, y=y), colour='#29B7EA')+theme_presentation() + xlab('Degree') + ylab('Survival')
 fl_plt
 ```
 
@@ -424,7 +428,7 @@ rea_counts$count = as.integer(rea_counts$count)
 names(rea_counts) = c('x','count')
 rea_fit = mcmc_mix2_wrapper(rea_counts, seed=3234L,iter=1000L, u_max=100L, burn=1000L)
 
-rea_plt  = rea_plt + geom_line(data=rea_fit$fitted, aes(x=x, y=S_med), col='red') + geom_vline(aes(xintercept = median(rea_fit$pars$u)), lty=2, col='red') + xlab('Degree') + ylab('Survival')
+rea_plt  = rea_plt + geom_line(data=rea_fit$fitted, aes(x=x, y=S_med), col='#29B7EA') + geom_vline(aes(xintercept = median(rea_fit$pars$u)), lty=2, col='#29B7EA') + xlab('Degree') + ylab('Survival')
 
 rea_plt+theme_presentation()
 
@@ -572,8 +576,8 @@ render.d3movie(pag,
                output.mode = 'inline',
                d3.options = list(animateOnLoad=TRUE, slider=FALSE, durationControl=FALSE, margin=list(x=0,y=0),
                                  ani.height=100, ani.width=100, loop=TRUE),
-               vertex.col = '#c44900',
-               edge.col = '#efd6ac',
+               vertex.col = '#003A65',
+               edge.col = '#29B7EA',
                displaylabels = FALSE,
                bg = NA,
                vertex.cex = 1,
@@ -663,8 +667,8 @@ render.d3movie(pag,
                output.mode = 'inline',
                d3.options = list(animateOnLoad=TRUE, slider=FALSE, durationControl=FALSE, margin=list(x=0,y=0),
                                  ani.height=100, ani.width=100, loop=TRUE),
-               vertex.col = '#c44900',
-               edge.col = '#efd6ac',
+               vertex.col = '#003A65',
+               edge.col = '#29B7EA',
                displaylabels = FALSE,
                bg = NA,
                vertex.cex = 1,
@@ -759,8 +763,8 @@ render.d3movie(pag,
                output.mode = 'inline',
                d3.options = list(animateOnLoad=TRUE, slider=FALSE, durationControl=FALSE, margin=list(x=0,y=0),
                                  ani.height=100, ani.width=100, loop=TRUE),
-               vertex.col = '#c44900',
-               edge.col = '#efd6ac',
+               vertex.col = '#003A65',
+               edge.col = '#29B7EA',
                displaylabels = FALSE,
                bg = NA,
                vertex.cex = 1,
@@ -1702,7 +1706,7 @@ plots[[1]]+ theme(text=element_text(size=35))
 plots[[2]]+ theme(text=element_text(size=35))
 ```
 
-```{r, fig.asp=0.5 , cache=FALSE}
+```{r, fig.asp=0.5 , cache=TRUE}
 
 knitr::opts_chunk$set(dev.args = list(bg = "transparent"))
 legplot = ggplot(data.frame(x = c(1,1), y = c(1,1), colour = c('Spliced preferential attachment', 'Discrete Piecewise ')),
@@ -1737,7 +1741,7 @@ plots[[3]]+ theme(text=element_text(size=35))
 ::::
 :::
 
-```{r, fig.dpi=70, cache=FALSE}
+```{r, fig.dpi=70, cache=TRUE}
 #| fig-align: center
  
 legplot
@@ -1823,9 +1827,9 @@ plts[[3]] + theme(text=element_text(size=35))
 ## Key Results
 
 - Characterisation of degree distribution from preference function
-  - Eventually linear $\rightarrow$  Fréchet (heavy tail)
-  - Sublinear and unbounded $\rightarrow$ Gumbel (light tail)
-  - Bounded $\rightarrow$ recoverable to Gumbel (light tail)
+  - Eventually linear $\rightarrow$  heavy tailed
+  - Sublinear and unbounded $\rightarrow$ light tailed
+  - Bounded $\rightarrow$ recoverable to almost light tailed
 - Proposed preference function gives tail-realistic degree distributions
 - Parameters recovered from degrees alone in simulated networks
 - Can learn about real network growth from snapshot of degrees
@@ -1853,7 +1857,7 @@ plts[[3]] + theme(text=element_text(size=35))
 
 ```{r, out.width="100%", cache=TRUE}
 #| fig-align: center
-plot(qrcode::qr_code("https://arxiv.org/abs/2506.18726"), col=c(NA,"#432534"))
+plot(qrcode::qr_code("https://arxiv.org/abs/2506.18726"), col=c(NA,"#003A65"))
 ```
 ::::
 
@@ -1871,7 +1875,7 @@ plot(qrcode::qr_code("https://www.linkedin.com/in/twboughen/"), col=c(NA,"#4545f
 
 ```{r, out.width="100%", cache=TRUE}
 #| fig-align: center
-plot(qrcode::qr_code("https://twboughen.github.io/phd/cfecms"), col=c(NA,"#c44900ff"))
+plot(qrcode::qr_code("https://twboughen.github.io/phd/cfecms"), col=c(NA,"#003A65ff"))
 ```
 ::::
 

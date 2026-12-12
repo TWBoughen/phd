@@ -1,0 +1,224 @@
+
+/*-- scss:defaults --*/
+
+$inst-blue: #003A65;
+$inst-cyan: #29B7EA;
+$inst-red: #C60C30;
+$inst-white: #FFFFFF;
+
+$body-bg: $inst-white;
+$body-color: $inst-blue;
+$link-color: $inst-cyan;
+
+$presentation-heading-color: $inst-blue;
+$presentation-heading-font: "Derailed", sans-serif;
+$presentation-font: "Derailed", sans-serif;
+
+
+/*-- scss:rules --*/
+
+/* FONTS */
+
+@font-face {
+  font-family: "Derailed";
+  src: url("fonts/Derailed-Regular.woff2") format("woff2");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Derailed";
+  src: url("fonts/Derailed-Bold.woff2") format("woff2");
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "Derailed";
+  src: url("fonts/Derailed-Italic.woff2") format("woff2");
+  font-style: italic;
+}
+
+/* GLOBAL PRESENTATION */
+
+.reveal {
+  font-family: "Derailed", sans-serif;
+  color: $inst-blue;
+  background: $inst-white;
+}
+
+.reveal .slides section {
+  background: $inst-white;
+  color: $inst-blue;
+  text-align: left;
+  padding: 1.8cm 1cm 1.5cm;
+  box-sizing: border-box;
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3 {
+  color: $inst-blue;
+  font-family: "Derailed", sans-serif;
+  font-weight: 700;
+}
+
+/* TITLE SLIDE */
+
+
+
+.reveal .slides section.title-slide {
+  background-image: url("../../../../../images/background_main.png");
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  color: #FFFFFF;
+  padding: 1cm 2cm;
+}
+	
+.reveal .title-slide h1,
+.reveal .title-slide h2,
+.reveal .title-slide p,
+.reveal .title-slide .subtitle {
+  color: #FFFFFF;
+}
+
+/* CONTENT SLIDE HEADINGS */
+
+.reveal .slides section:not(.title-slide) h2 {
+  color: $inst-blue;
+  border-bottom: 2px solid $inst-cyan;
+  padding-bottom: 0.2em;
+  margin-bottom: 0.6em;
+}
+
+/* HEADER LOGO */
+
+.reveal .slides section:not(.title-slide)::before {
+  content: "";
+  position: absolute;
+  top: 0.2cm;
+  right: 0.8cm;
+  width: 2.5cm;
+  height: 0.8cm;
+  background: url("../../../../../images/ncl-logo2.png")
+    center / contain no-repeat;
+}
+
+/* HEADER LINE */
+
+.reveal .slides section:not(.title-slide)::after {
+  content: "";
+  position: absolute;
+  top: 1cm;
+  left: 0.8cm;
+  right: 0.8cm;
+  border-top: 1.5pt solid $inst-cyan;
+}
+
+/* FOOTER */
+
+.institution-footer {
+  position: absolute;
+  bottom: 0.1cm;
+  right: 0.6cm;
+  color: $inst-blue;
+  font-size: 0.55em;
+  font-weight: 700;
+  z-index: 20;
+}
+
+.institution-footer::before {
+  content: "";
+  position: absolute;
+  bottom: 1.1cm;
+  left: -100vw;
+  width: 200vw;
+  border-top: 3pt solid $inst-red;
+}
+
+/* LINKS */
+
+.reveal a {
+  color: $inst-cyan;
+}
+
+.reveal a:hover {
+  color: $inst-red;
+}
+
+/* LISTS */
+
+.reveal ul li::marker,
+.reveal ol li::marker {
+  color: $inst-cyan;
+}
+
+/* BLOCKS / CALLOUTS */
+
+.reveal .callout {
+  background: #F4F8FA;
+  border: none;
+  border-left: 5px solid $inst-cyan;
+  border-radius: 4px;
+  color: $inst-blue;
+  box-shadow: 0 3px 10px rgba(0, 58, 101, 0.10);
+}
+
+.reveal .callout .callout-title {
+  color: $inst-blue;
+  font-weight: 700;
+}
+
+.reveal .callout.callout-important {
+  border-left-color: $inst-red;
+}
+
+.reveal .callout.callout-important .callout-title {
+  color: $inst-red;
+}
+
+/* SECTION SLIDES */
+
+.reveal .slides section.section-slide {
+  background:
+    url("../../../../../images/background_city.jpg")
+    center center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+
+.reveal .section-slide h1 {
+  background: $inst-blue;
+  border-left: 6px solid $inst-red;
+  color: $inst-white;
+  padding: 0.8em 1.2em;
+  font-size: 1.5em;
+  width: 75%;
+  margin: 0;
+}
+
+/* TABLES */
+
+.reveal table th {
+  background: $inst-blue;
+  color: $inst-white;
+}
+
+.reveal table td {
+  border-bottom: 1px solid #DCE5EB;
+}
+
+/* EMPHASIS */
+
+.reveal strong {
+  color: $inst-blue;
+}
+
+.reveal blockquote {
+  border-left: 4px solid $inst-cyan;
+  background: #F4F8FA;
+  color: $inst-blue;
+  padding: 0.7em 1em;
+}
+

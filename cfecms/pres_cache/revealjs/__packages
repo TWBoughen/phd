@@ -1,8 +1,5 @@
+paletteer
 Rcpp
-RcppArmadillo
-ggplot2
-igraph
-crandep
 cowplot
 network
 networkDynamic
@@ -10,9 +7,12 @@ animation
 statnet.common
 sna
 ndtv
+ggplot2
 ggraph
 intergraph
-paletteer
+igraph
+RcppArmadillo
+crandep
 ggbrace
 latex2exp
 ggridges

@@ -20,7 +20,12 @@ format:
       macros:
           centernot: "\\mathrel{\\not\\kern-2pt}"
           centernotimplies: "\\mathrel{\\ooalign{\\hidewidth$\\not\\Rightarrow$\\hidewidth}}"
-    theme: [solarized, custom.scss]
+    theme: NewcastleUniversity.scss
+    resources:
+      - images/background_main.png
+      - images/background_city.jpg
+      - images/ncl-logo2.png
+      - images/logo_reversed.png
     transition: none
     history: false
     progress: true
