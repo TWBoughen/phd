@@ -1,4 +1,4 @@
-```{r, cache=TRUE}
+```{r, cache=FALSE}
 knitr::opts_chunk$set(dev.args = list(bg = "transparent"))
 library(paletteer)
 library(Rcpp)
@@ -31,23 +31,23 @@ theme_callout <- function() {
       legend.box.background = element_rect(fill = NA, color = NA),
       
       # Text styling for dark background
-      plot.title = element_text(color = "#29B7EA", size = 20, face = "bold", hjust = 0.5),
-      plot.subtitle = element_text(color = "#29B7EA", size = 14, hjust = 0.5),
-      plot.caption = element_text(color = "#29B7EA", size = 10, hjust = 1),
-      axis.title = element_text(color = "#29B7EA", face = "bold"),
-      axis.text = element_text(color = "#29B7EA"),
+      plot.title = element_text(color = "#003A65", size = 20, face = "bold", hjust = 0.5),
+      plot.subtitle = element_text(color = "#003A65", size = 14, hjust = 0.5),
+      plot.caption = element_text(color = "#003A65", size = 10, hjust = 1),
+      axis.title = element_text(color = "#003A65", face = "bold"),
+      axis.text = element_text(color = "#003A65"),
       
       # Gridlines (light wheat color for contrast)
       panel.grid.major = element_line(color = "#29B7EA55", size = 0.3),
       panel.grid.minor = element_blank(),
       
       # Legend
-      legend.title = element_text(color = "#29B7EA", face = "bold"),
-      legend.text = element_text(color = "#29B7EA"),
+      legend.title = element_text(color = "#003A65", face = "bold"),
+      legend.text = element_text(color = "#003A65"),
       
       # Axis lines and ticks (slightly lighter for visibility)
-      axis.line = element_line(color = "#29B7EA88"),
-      axis.ticks = element_line(color = "#29B7EA88"),
+      axis.line = element_line(color = "#04151f"),
+      axis.ticks = element_line(color = "#04151f"),
       
       # Tight margins (avoid white edges)
       plot.margin = margin(0, 0, 0, 0)
@@ -968,7 +968,7 @@ e.g. Exponential, Normal, Gamma
 ::::
 
 
-- Heavy tailed is equivalent to regular variation with tail-index $\gamma$
+- Heavy tailed is equivalent to regular variation with exponent $\gamma$
 - Power-law is heavy tailed with $\mathcal L(x)=1$
 
 *Most common continuous distributions with infinite right endpoint fall into one of these.*
@@ -1093,7 +1093,7 @@ p3 = ggplot(data=df, aes(x=x)) + geom_line(aes(y=y3), colour='darkred',linewidth
 ```
 
 
-### Examples
+## Examples{.smaller}
 :::{.columns}
 ::::{.column width="33%"}
 
@@ -1105,7 +1105,7 @@ b(k) = k
 >p2
 >```
 >$$
-\lim_{k\rightarrow\infty} \Omega(F,k) = 1/\lambda^* = 1/2
+\lim_{k\rightarrow\infty} \Omega(F,k) = 1/\lambda^* = \frac 12
 >$$
 >$$
 \lim_{k\rightarrow\infty} \frac{\bar F(k+1)}{\bar F(k)} = 1
@@ -1145,7 +1145,7 @@ $$
 \lim_{k\rightarrow\infty} \Omega(F,k) = 0
 $$
 >$$
-\lim_{k\rightarrow\infty} \frac{\bar F(k+1)}{\bar F(k)} =1/2<1
+\lim_{k\rightarrow\infty} \frac{\bar F(k+1)}{\bar F(k)} =\frac{1}{2}<1
 $$
 >Almost light tailed
 ::::
@@ -1168,7 +1168,7 @@ b(k) \text{ eventually "linear"}
 
 > Is there a preference function that reflects the observed behaviour?
 
-## Constructing a new preference function
+## Constructing a new preference function{.smaller}
 
 :::{.notes}
 So clearly we need to move beyond the standard preferential attachment or BA model
